@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juara Kroket Sosis - Order Online</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        /* Container khusus HP */
+        .card-website {
+            width: 100%;
+            max-width: 420px; /* Standar layar HP */
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 1px solid #eee;
+        }
+
+        /* Header Logo */
+        .header-logo {
+            padding: 15px;
+            text-align: center;
+            background: #fff;
+        }
+
+        .header-logo img {
+            width: 140px; /* Ukuran logo */
+            height: auto;
+        }
+
+        /* Poster Promo */
+        .poster-box {
+            width: 100%;
+            line-height: 0;
+        }
+
+        .poster-box img {
+            width: 100%;
+            height: auto;
+        }
+
+        /* Isi Konten */
+        .main-content {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .tagline {
+            color: #d32f2f;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .price-tag {
+            background: #fff4f4;
+            border: 2px dashed #d32f2f;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .price-tag h2 {
+            color: #333;
+            font-size: 1.5rem;
+        }
+
+        /* Form Styling */
+        .input-group {
+            text-align: left;
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .input-group input:focus {
+            border-color: #25d366;
+        }
+
+        /* Tombol WA */
+        .btn-order {
+            background-color: #25d366;
+            color: white;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .btn-order:hover {
+            background-color: #1eb954;
+        }
+
+        .btn-order:active {
+            transform: scale(0.97);
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 0.75rem;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-website">
+        <div class="header-logo">
+            <img src="Kroket juara.png" alt="Logo Juara Kroket Sosis">
+        </div>
+
+        <div class="poster-box">
+            <img src="poster bilal.png" alt="Poster Promo">
+        </div>
+
+        <div class="main-content">
+            <p class="tagline">Bersama Lebih Seru, Makannya Lebih Banyak! 🌭🔥</p>
+            
+            <div class="price-tag">
+                <p style="font-size: 0.8rem; color: #666;">Harga Paket:</p>
+                <h2>Rp 5.000 <span style="font-size: 0.9rem;">(3 pcs)</span></h2>
+            </div>
+
+            <div class="input-group">
+                <label>Nama Lengkap:</label>
+                <input type="text" id="namaPembeli" placeholder="Masukkan nama Anda...">
+            </div>
+
+            <div class="input-group">
+                <label>Jumlah Pesanan (Per Paket):</label>
+                <input type="number" id="jumlahOrder" value="1" min="1">
+            </div>
+
+            <button onclick="prosesOrder()" class="btn-order">
+                Pesan Sekarang via WA 💬
+            </button>
+
+            <div class="footer">
+                ⭐ Juara Kroket Sosis ⭐<br>
+                Halal & Higienis
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function prosesOrder() {
+            const telp = "628979781173";
+            const nama = document.getElementById('namaPembeli').value;
+            const jumlah = document.getElementById('jumlahOrder').value;
+            const total = jumlah * 5000;
+
+            if (!nama) {
+                alert("Kak, tolong isi namanya dulu ya 😊");
+                return;
+            }
+
+            const pesan = `Halo Juara Kroket Sosis! %0A%0A` +
+                          `Saya ingin memesan kroket sosis yang juara! %0A%0A` +
+                          `*Nama Pembeli:* ${nama}%0A` +
+                          `*Jumlah Pesanan:* ${jumlah} Paket (Total ${jumlah * 3} pcs)%0A` +
+                          `*Total Bayar:* Rp ${total.toLocaleString('id-ID')}%0A%0A` +
+                          `Tolong segera diproses ya kak, terima kasih! `;
+
+            const linkWA = `https://wa.me/${telp}?text=${pesan}`;
+            window.open(linkWA, '_blank');
+        }
+    </script>
+
+</body>
+</html>
